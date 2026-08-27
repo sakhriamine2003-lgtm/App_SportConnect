@@ -47,4 +47,29 @@ class User extends Authenticatable implements PasskeyUser
             'two_factor_confirmed_at' => 'datetime',
         ];
     }
+
+    public function club()
+    {
+        return $this->hasOne(Club::class);
+    }
+
+    public function sponsor()
+    {
+        return $this->hasOne(Sponsor::class);
+    }
+
+    public function sports()
+    {
+        return $this->hasMany(Sport::class);
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(Message::class);
+    }
+
+    public function candidatures()
+    {
+        return $this->hasMany(Candidature::class);
+    }
 }
