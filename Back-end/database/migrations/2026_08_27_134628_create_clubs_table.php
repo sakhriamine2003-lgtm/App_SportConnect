@@ -6,20 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('clubs', function (Blueprint $table) {
             $table->id();
+
+            $table->string('nomDeClub');
+            $table->string('ville');
+            $table->text('description')->nullable();
+
+            $table->foreignId('user_id')
+                ->unique();
+                
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('clubs');

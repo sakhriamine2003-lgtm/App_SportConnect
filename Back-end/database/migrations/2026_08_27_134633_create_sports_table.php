@@ -11,9 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('sports', function (Blueprint $table) {
+        Schema::create('Sport', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('contenu');
+            $table->date('date');
+
+            $table->foreignId('user_id')
+                ->unique();
+
+
+             $table->foreignId('Competence_id')
+                ->unique();
+
+
+
         });
     }
 
@@ -22,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('sports');
+        Schema::dropIfExists('Sportù');
     }
 };
